@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webhook Signature Verifier Playground</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header>
+  <h1>Webhook Signature Verifier Playground</h1>
+  <p class="sub">Recompute expected signatures locally with WebCrypto, diff them byte-by-byte, and generate a correct signature for a test payload.</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>1. Inputs</h2>
+    <label>Raw webhook body
+      <textarea id="body" rows="6" spellcheck="false" placeholder='{"id":"evt_1","type":"payment.succeeded"}'></textarea>
+    </label>
+    <label>Received signature header
+      <input id="sigHeader" type="text" spellcheck="false" placeholder="t=1700000000,v1=abc123...">
+    </label>
+    <label>Shared secret
+      <input id="secret" type="text" spellcheck="false" placeholder="whsec_...">
+    </label>
+    <label>Algorithm
+      <select id="algo">
+        <option value="hmac-sha256-hex">HMAC-SHA256 (hex)</option>
+        <option value="hmac-sha256-base64">HMAC-SHA256 (base64)</option>
+        <option value="stripe">Stripe-style t=,v1= (HMAC-SHA256 hex)</option>
+      </select>
+    </label>
+    <label>Tolerance (seconds, for timestamped schemes)
+      <input id="tolerance" type="number" min="0" step="1" value="300">
+    </label>
+    <div class="row">
+      <button id="verifyBtn" type="button">Verify</button>
+      <button id="generateBtn" type="button" class="secondary">Generate signature for this body</button>
+    </div>
+  </section>
+
+  <section class="panel" id="resultPanel" hidden>
+    <h2>2. Result</h2>
+    <div id="verdict" class="verdict"></div>
+    <div id="meta" class="meta"></div>
+    <h3>Byte-level diff</h3>
+    <div id="diff" class="diff"></div>
+  </section>
+
+  <section class="panel" id="genPanel" hidden>
+    <h2>3. Generated signature</h2>
+    <p class="hint">Use this to verify your own sender produces the expected value.</p>
+    <pre id="genOut" class="out"></pre>
+  </section>
+</main>
+
+<footer>
+  <p>All computation happens locally in your browser. Nothing is sent anywhere.</p>
+</footer>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
